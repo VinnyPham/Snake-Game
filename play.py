@@ -20,6 +20,7 @@ import os
 import random
 
 from snake_game import Action, SnakeGame
+from agents.search_agent import BFSAgent, AStarAgent
 
 
 class RandomAgent:
@@ -38,7 +39,7 @@ def load_q_agent(path):
 
 def main():
     p = argparse.ArgumentParser(description="Watch an AI Snake agent play")
-    p.add_argument("agent", choices=["human", "q", "random"])
+    p.add_argument("agent", choices=["human", "q", "random", "bfs", "astar"])
     p.add_argument("--qtable", default="results/q_table.json")
     p.add_argument("--games", type=int, default=5)
     p.add_argument("--fps", type=int, default=15)
@@ -51,7 +52,15 @@ def main():
     if a.agent == "human":
         play_human(a.width, a.height)
         return
-    agent = load_q_agent(a.qtable) if a.agent == "q" else RandomAgent()
+    if a.agent == "q":
+        agent = load_q_agent(a.qtable)
+    elif a.agent == "bfs":
+        agent = BFSAgent()
+    elif a.agent == "astar":
+        agent = AStarAgent()
+    else:
+        agent = RandomAgent()
+
     game = SnakeGame(a.width, a.height)
     scores = watch(game, agent.get_action, a.games, a.fps, label=agent.name)
     if scores:

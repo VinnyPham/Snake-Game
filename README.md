@@ -1,4 +1,4 @@
-This part covers the Snake game, the Pygame display and the Q-learning agent (training, tuning and learning curves).
+This section discusses the Q-learning agent (training, tweaking, and learning curves), the Snake game, and the Pygame display.
 
 ## Files
 | File | What it does |
@@ -20,3 +20,62 @@ python tune_q.py              # tune (takes several minutes)
 python play.py q              # watch the trained agent
 python play.py human          # play yourself
 ```
+
+## BFS and A* Search Agents
+
+Contributor: Elnaz Vakili
+
+### Implementation
+- Breadth-First Search (BFS) was implemented.
+- A* Search employing Manhattan distance was implemented.
+- The same Snake game engine was incorporated into both agents.
+- Automatic pathfinding and collision avoidance were added.
+- Algorithm comparison and scenario testing have been developed.
+
+### Run the Agents
+
+```bash
+python play.py bfs
+python play.py astar
+```
+
+### Run the Tests
+
+```bash
+python test_bfs.py
+python test_astar.py
+python compare_algorithms.py
+python test_scenarios.py
+python test_snake.py
+```
+
+### Algorithm Performance
+
+| Metric | BFS | A* |
+|---|---:|---:|
+| Path length | 6 | 6 |
+| Cells explored | 37 | 7 |
+
+In this test, A* found the same shortest path while exploring 81.1% fewer cells as BFS.
+
+### Scenario Testing
+
+| Scenario | BFS Steps | A* Steps |
+|---|---:|---:|
+| Open Grid | 18 | 18 |
+| Obstacle Wall | 16 | 16 |
+| No Available Path | No path | No path |
+| Start Equals Goal | 0 | 0 |
+
+The Pygame interface successfully tested both agents. After integration, all nine of the current regression tests were successful.
+
+### Environment
+
+- Python 3.12.16
+- Pygame 2.6.1
+
+### Limitations
+
+Following each move, both search agents recalculate their routes.
+When a path is unavailable, they employ backup motions and treat the existing snake body as an impediment.
+This does not certain that you will survive every situation.
