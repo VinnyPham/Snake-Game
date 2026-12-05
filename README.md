@@ -25,29 +25,61 @@ python play.py q              # watch the trained agent
 python play.py human          # play yourself
 ```
 
-## Logic agent, evaluation and comparison charts
+## BFS and A* Search Agents
 
-| File | What it does |
-|---|---|
-| `logic_agent.py` | Propositional-logic agent. Sets percept symbols (DangerAhead, FoodLeft, TrapRight, ...), infers SafeStraight/SafeLeft/SafeRight by forward chaining, then fires the first action rule that holds. `safe_actions(game)` can be used as a safety check by the BFS and A* agents. |
-| `evaluate.py` | Plays every agent on the same 100 games (same seeds) and saves `results/evaluation/games.csv` and `summary.csv`. BFS and A* are added automatically once `search_agents.py` has `BFSAgent` and `AStarAgent`. |
-| `charts.py` | Makes the comparison charts in `results/evaluation/` (average/best score, score spread, steps survived, how games ended, and a one-page overview). |
-| `test_logic.py` | Tests for the logic agent and the evaluation summary. |
+Contributor: Elnaz Vakili
+
+### Implementation
+- Breadth-First Search (BFS) was implemented.
+- A* Search employing Manhattan distance was implemented.
+- The same Snake game engine was incorporated into both agents.
+- Automatic pathfinding and collision avoidance were added.
+- Algorithm comparison and scenario testing have been developed.
+
+### Run the Agents
 
 ```bash
-python logic_agent.py         # one game, prints the rules it used
-python evaluate.py            # compare all agents + charts (about 30 s)
-python charts.py              # redraw charts from games.csv
-python test_logic.py          # tests
+python play.py bfs
+python play.py astar
 ```
 
-## Results
+### Run the Tests
 
-100 games per agent on a 20x20 board:
+```bash
+python test_bfs.py
+python test_astar.py
+python compare_algorithms.py
+python test_scenarios.py
+python test_snake.py
+```
 
-| Agent | Avg score | Best | Avg steps |
-|---|---|---|---|
-| Logic + trap check | 71.04 | 111 | 1579 |
-| Logic (basic) | 28.08 | 55 | 430 |
-| Q-learning | 23.91 | 53 | 386 |
-| Random | 0.15 | 2 | 75 |
+### Algorithm Performance
+
+| Metric | BFS | A* |
+|---|---:|---:|
+| Path length | 6 | 6 |
+| Cells explored | 37 | 7 |
+
+In this test, A* found the same shortest path while exploring 81.1% fewer cells as BFS.
+
+### Scenario Testing
+
+| Scenario | BFS Steps | A* Steps |
+|---|---:|---:|
+| Open Grid | 18 | 18 |
+| Obstacle Wall | 16 | 16 |
+| No Available Path | No path | No path |
+| Start Equals Goal | 0 | 0 |
+
+The Pygame interface successfully tested both agents. After integration, all nine of the current regression tests were successful.
+
+### Environment
+
+- Python 3.12.16
+- Pygame 2.6.1
+
+### Limitations
+
+Following each move, both search agents recalculate their routes.
+When a path is unavailable, they employ backup motions and treat the existing snake body as an impediment.
+This does not certain that you will survive every situation.
