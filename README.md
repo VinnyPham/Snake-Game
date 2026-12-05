@@ -1,6 +1,11 @@
-This section discusses the Q-learning agent (training, tweaking, and learning curves), the Snake game, and the Pygame display.
+# AI Snake
 
-## Files
+CPSC 481 project: a Snake game played by AI agents. We compare a propositional-logic agent, a Q-learning agent, BFS and A* search agents, and a random baseline.
+
+## Snake game and Q-learning agent
+
+This part covers the Snake game, the Pygame display and the Q-learning agent (training, tuning and learning curves).
+
 | File | What it does |
 |---|---|
 | `snake_game.py` | Game engine (no Pygame, so it runs fast for training and evaluation). Rewards are +10 for food and -10 for dying. Also builds the 11-boolean state. |
@@ -11,7 +16,6 @@ This section discusses the Q-learning agent (training, tweaking, and learning cu
 | `play.py` | Watch the trained agent, a random baseline, or play yourself. |
 | `test_snake.py` | Tests for the game and the agent. |
 
-## Run
 ```bash
 pip install -r requirements.txt
 python test_snake.py          # tests
