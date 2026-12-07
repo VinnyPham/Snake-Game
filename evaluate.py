@@ -16,9 +16,7 @@ Outputs (in results/evaluation/):
     summary.csv    one row per agent: average / best score, average steps, ...
     *.png          comparison charts (made by charts.py)
 
-Teammates: to add the BFS and A* agents, put them in search_agents.py
-as classes BFSAgent and AStarAgent with a get_action(game) method.
-They are picked up automatically.
+The BFS and A* agents are loaded from agents/search_agent.py.
 """
 
 import argparse
@@ -53,16 +51,13 @@ def make_agents(qtable_path):
         agents.append(QLearningAgent.load(qtable_path, seed=0))
     else:
         print("No Q-table at", qtable_path, "- run train_q.py first. Skipping Q-learning.")
-
-    # BFS and A* agents, once a teammate adds search_agents.py.
+   # BFS and A* agents from agents/search_agent.py.
     try:
-        import search_agents
-        if hasattr(search_agents, "BFSAgent"):
-            agents.append(search_agents.BFSAgent())
-        if hasattr(search_agents, "AStarAgent"):
-            agents.append(search_agents.AStarAgent())
+        from agents.search_agent import BFSAgent, AStarAgent
+        agents.append(BFSAgent())
+        agents.append(AStarAgent())
     except ImportError:
-        print("No search_agents.py yet - skipping BFS and A*.")
+        print("No agents/search_agent.py - skipping BFS and A*.")
     return agents
 
 
