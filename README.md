@@ -83,3 +83,36 @@ The Pygame interface successfully tested both agents. After integration, all nin
 Following each move, both search agents recalculate their routes.
 When a path is unavailable, they employ backup motions and treat the existing snake body as an impediment.
 This does not certain that you will survive every situation.
+
+## Logic Agent, Evaluation and Comparison Charts
+
+Contributor: Hoang Nguyen
+
+| File | What it does |
+|---|---|
+| `logic_agent.py` | Propositional-logic agent. Sets percept symbols (DangerAhead, FoodLeft, TrapRight, ...), infers SafeStraight/SafeLeft/SafeRight by forward chaining, then fires the first action rule that holds. `safe_actions(game)` can be used as a safety check by other agents. |
+| `evaluate.py` | Plays every agent (Random, Logic, Q-learning, BFS, A*) on the same 100 games with the same seeds and saves `results/evaluation/games.csv` and `summary.csv`. |
+| `charts.py` | Makes the comparison charts in `results/evaluation/` (average/best score, score spread, steps survived, how games ended, and a one-page overview). |
+| `test_logic.py` | Tests for the logic agent and the evaluation summary. |
+
+```bash
+python play.py logic          # watch the logic agent (with trap check)
+python play.py logic-basic    # watch the logic agent without trap check
+python logic_agent.py         # one game, prints the rules it used
+python evaluate.py            # compare all agents + charts (about 50 s)
+python charts.py              # redraw charts from games.csv
+python test_logic.py          # tests
+```
+
+### Results
+
+100 games per agent on a 20x20 board, same seeds for every agent:
+
+| Agent | Avg score | Best | Avg steps | ms per move |
+|---|---:|---:|---:|---:|
+| Logic + trap check | 71.04 | 111 | 1579 | 0.19 |
+| A* | 65.67 | 98 | 1053 | 0.07 |
+| BFS | 60.23 | 100 | 962 | 0.12 |
+| Logic (basic) | 28.08 | 55 | 430 | 0.02 |
+| Q-learning | 23.91 | 53 | 386 | 0.01 |
+| Random | 0.15 | 2 | 75 | 0.003 |
