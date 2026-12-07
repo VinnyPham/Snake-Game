@@ -8,6 +8,8 @@ Usage:
     python play.py q                          # trained Q-learning agent
     python play.py q --qtable results/q_table.json --games 10 --fps 20
     python play.py random                     # random baseline
+    python play.py logic                      # logic agent with trap check
+    python play.py logic-basic                # logic agent without trap check
 
 Teammates: to add your agent here, give it a get_action(game) method that
 returns Action.STRAIGHT / RIGHT / LEFT and add it to AGENTS below.
@@ -21,7 +23,7 @@ import random
 
 from snake_game import Action, SnakeGame
 from agents.search_agent import BFSAgent, AStarAgent
-
+from logic_agent import LogicAgent
 
 class RandomAgent:
     name = "Random"
@@ -39,7 +41,7 @@ def load_q_agent(path):
 
 def main():
     p = argparse.ArgumentParser(description="Watch an AI Snake agent play")
-    p.add_argument("agent", choices=["human", "q", "random", "bfs", "astar"])
+    p.add_argument("agent", choices=["human", "q", "random", "bfs", "astar", "logic", "logic-basic"])
     p.add_argument("--qtable", default="results/q_table.json")
     p.add_argument("--games", type=int, default=5)
     p.add_argument("--fps", type=int, default=15)
@@ -58,6 +60,10 @@ def main():
         agent = BFSAgent()
     elif a.agent == "astar":
         agent = AStarAgent()
+    elif a.agent == "logic":
+        agent = LogicAgent(use_trap_check=True)
+    elif a.agent == "logic-basic":
+        agent = LogicAgent(use_trap_check=False)
     else:
         agent = RandomAgent()
 
