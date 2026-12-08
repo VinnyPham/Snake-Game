@@ -1,0 +1,7 @@
+agent,games,avg_score,std_score,best_score,worst_score,avg_steps,ms_per_move,died_wall,died_self,died_starved,board_full
+Random,100,0.16,0.44,2,0,73.3,0.002,98,2,0,0
+Logic (basic),100,29.21,10.92,64,11,448.7,0.019,2,98,0,0
+Logic + trap check,100,71.88,17.17,115,37,1624.1,0.179,54,46,0,0
+Q-learning,100,23.89,10.47,54,4,387.1,0.016,6,94,0,0
+BFS,100,57.06,15.34,91,8,914.0,0.101,7,93,0,0
+A*,100,64.24,15.62,93,28,1033.2,0.07,5,95,0,0
